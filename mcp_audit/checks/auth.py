@@ -11,11 +11,11 @@ _AUTH_RE = re.compile(
 def check_auth(source: str) -> CheckResult:
     try:
         tree = ast.parse(source)
-    except SyntaxError:
+    except SyntaxError as exc:
         return CheckResult(
             name="Auth Check",
             status=Status.ERROR,
-            summary="Could not parse source file.",
+            summary=f"Could not parse source: {exc}",
         )
 
     findings: list[Finding] = []
@@ -39,6 +39,19 @@ def check_auth(source: str) -> CheckResult:
                 line=node.lineno,
                 message=f"Auth pattern in attribute: {node.attr!r}",
                 pattern="attribute",
+            ))
+        elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            if _AUTH_RE.search(node.name):
+                findings.append(Finding(
+                    line=node.lineno,
+                    message=f"Auth pattern in function name: {node.name!r}",
+                    pattern="function_name",
+                ))
+        elif isinstance(node, ast.arg) and _AUTH_RE.search(node.arg):
+            findings.append(Finding(
+                line=node.lineno,
+                message=f"Auth pattern in parameter name: {node.arg!r}",
+                pattern="parameter_name",
             ))
 
     if findings:

@@ -1,4 +1,3 @@
-import pytest
 from mcp_audit.models import Status
 
 
@@ -48,7 +47,7 @@ def test_auth_error_on_invalid_syntax():
 def test_auth_pass_on_safe_fixture():
     from mcp_audit.checks.auth import check_auth
     import pathlib
-    src = pathlib.Path("tests/fixtures/safe_server.py").read_text()
+    src = (pathlib.Path(__file__).parent / "fixtures" / "safe_server.py").read_text()
     result = check_auth(src)
     assert result.status == Status.PASS
 
@@ -56,6 +55,6 @@ def test_auth_pass_on_safe_fixture():
 def test_auth_warn_on_vulnerable_fixture():
     from mcp_audit.checks.auth import check_auth
     import pathlib
-    src = pathlib.Path("tests/fixtures/vulnerable_server.py").read_text()
+    src = (pathlib.Path(__file__).parent / "fixtures" / "vulnerable_server.py").read_text()
     result = check_auth(src)
     assert result.status == Status.WARN
