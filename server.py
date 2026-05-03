@@ -1,7 +1,7 @@
 from fastmcp import FastMCP
 from mcp_audit.auditor import audit
 
-mcp = FastMCP("mcp-audit", description="Static security auditor for MCP servers")
+mcp = FastMCP("mcp-audit")
 
 
 @mcp.tool()
