@@ -5,3 +5,12 @@ __pycache__/
 .pytest_cache/
 dist/
 .DS_Store
+
+# Do not commit docs or prompts
+docs/
+prompts/
+scratch/
+
+# Secrets
+.env
+.env.*
