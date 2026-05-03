@@ -30,7 +30,7 @@ def check_schema(source: str) -> CheckResult:
     tool_count = 0
 
     for node in ast.walk(tree):
-        if not isinstance(node, ast.FunctionDef):
+        if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
             continue
         if not any(_is_tool_decorator(d) for d in node.decorator_list):
             continue
